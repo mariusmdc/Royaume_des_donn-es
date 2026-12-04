@@ -1,0 +1,5 @@
+numpy
+# utiles pour les comparaisons et les graphiques (J6, J7, exercices)
+scikit-learn
+matplotlib
+pandas
