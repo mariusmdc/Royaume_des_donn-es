@@ -101,4 +101,5 @@ def nettoyer(lignes):
 
 def charger_bestiaire(chemin):
     """charger_brut puis nettoyer. Renvoie (creatures, rapport)."""
-    raise NotImplementedError('J1 : à compléter')
+    lignes = charger_brut(chemin)
+    nettoyer(lignes)
