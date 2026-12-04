@@ -102,4 +102,4 @@ def nettoyer(lignes):
 def charger_bestiaire(chemin):
     """charger_brut puis nettoyer. Renvoie (creatures, rapport)."""
     lignes = charger_brut(chemin)
-    nettoyer(lignes)
+    return nettoyer(lignes)
