@@ -38,7 +38,23 @@ ligne est inutilisable (nom, type ou niveau absent, niveau hors 1..100)."""
 
 def nettoyer(lignes):
     """Nettoie toutes les lignes. Renvoie (creatures, rapport)."""
-    raise NotImplementedError('J1 : à compléter')
+    propres = [r for l in lignes if (r := nettoyer_ligne(l)) is not None]
+    rejetees = len(lignes) - len(propres)
+
+    vus = {l["nom"]: l for l in reversed(propres)}
+    doublons = len(propres) - len(vus)
+    propres = list(vus.values())
+
+    none_remplaces = 0
+    for col in STATS:
+        med = {t: statistics.median(l[col] for l in propres if l[col] is not None and l["type"] == t)
+               for t in {l["type"] for l in propres}}
+        for l in propres:
+            if l[col] is None:
+                l[col] = int(med.get(l["type"], 0)); none_remplaces += 1
+
+    return [Creature(**l) for l in propres], {"lignes_brutes": len(lignes), "rejetees": rejetees, "doublons": doublons, "none_remplaces": none_remplaces}
+
 
 def charger_bestiaire(chemin):
     """charger_brut puis nettoyer. Renvoie (creatures, rapport)."""
