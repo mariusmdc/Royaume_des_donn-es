@@ -36,7 +36,48 @@ def nettoyer_ligne(ligne):
     """Normalise une ligne brute.
 Renvoie un dict (valeurs manquantes ou impossibles à None), ou None si la
 ligne est inutilisable (nom, type ou niveau absent, niveau hors 1..100)."""
-    raise NotImplementedError('J1 : à compléter')
+    nom = ligne['nom'].strip()
+    type_creature = ligne['type'].strip()
+
+    try:
+        niveau = int(ligne['niveau'])
+    except ValueError:
+        return None
+
+    if nom == '' or type_creature == '' or niveau < 1 or niveau > 100:
+        return None
+
+    propre = {'nom': nom, 'type': type_creature, 'niveau': niveau}
+
+    for stat in STATS:
+        try:
+            valeur = int(float(ligne[stat]))
+        except ValueError:
+            valeur = None
+        if valeur is not None:
+            mini, maxi = BORNES[stat]
+            if valeur < mini or valeur > maxi:
+                valeur = None
+        propre[stat] = valeur
+
+    region = ligne['region'].strip().lower()
+    if region in _REGIONS_MIN:
+        propre['region'] = _REGIONS_MIN[region]
+    else:
+        propre['region'] = None
+
+    butin = ligne['butin'].strip()
+    if butin == '':
+        butin = None
+    propre['butin'] = butin
+
+    try:
+        propre['puissance'] = float(ligne['puissance'])
+    except ValueError:
+        propre['puissance'] = None
+
+    return propre
+
 
 def nettoyer(lignes):
     """Nettoie toutes les lignes. Renvoie (creatures, rapport)."""
