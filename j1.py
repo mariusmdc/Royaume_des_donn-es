@@ -1,8 +1,9 @@
-from royaume.bestiaire import charger_bestiaire
+from royaume.bestiaire import charger_bestiaire,charger_brut,nettoyer
 from royaume.mesures import mesurer
 
-(creatures, rapport), secondes, pic_mo = mesurer(charger_bestiaire, "donnees/bestiaire.csv")
+lignes = charger_brut("donnees/bestiaire.csv")
+(creatures, rapport), secondes, pic_mo = mesurer(nettoyer, lignes)
 
-# print(creatures, rapport)
-print(secondes)
-print(pic_mo)
+print(len(lignes))       # lignes brutes (10250)
+print(len(creatures))    # lignes après nettoyage
+print(rapport)           # {'lignes_brutes', 'rejetees', 'doublons', 'none_remplaces'}

@@ -37,7 +37,7 @@ def nettoyer_ligne(ligne):
 Renvoie un dict (valeurs manquantes ou impossibles à None), ou None si la
 ligne est inutilisable (nom, type ou niveau absent, niveau hors 1..100)."""
     nom = ligne['nom'].strip()
-    type_creature = ligne['type'].strip()
+    type_creature = ligne['type'].strip().lower()
 
     try:
         niveau = int(ligne['niveau'])
