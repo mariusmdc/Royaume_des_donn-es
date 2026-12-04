@@ -33,11 +33,18 @@ def charger_brut(chemin):
 def nettoyer_ligne(ligne):
     """Normalise une ligne brute.
 Renvoie un dict (valeurs manquantes ou impossibles à None), ou None si la
-ligne est inutilisable (nom, type ou niveau absent, niveau hors 1..100)."""
-    raise NotImplementedError('J1 : à compléter')
+ligne est inutilisable (nom, type ou niveau absent, niveau hors 1..100).
+Complexité : O(1) (nombre de colonnes fixe)."""
+    propre = {}
+
+    
+
+    return propre
 
 def nettoyer(lignes):
     """Nettoie toutes les lignes. Renvoie (creatures, rapport)."""
+
+
     raise NotImplementedError('J1 : à compléter')
 
 def charger_bestiaire(chemin):
