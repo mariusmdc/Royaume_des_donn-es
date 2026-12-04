@@ -28,7 +28,9 @@ class Creature:
 
 def charger_brut(chemin):
     """Lit le CSV tel quel : une liste de dictionnaires de chaînes."""
-    raise NotImplementedError('J1 : à compléter')
+    with open(chemin, encoding='utf-8', newline='') as fichier:
+        return list(csv.DictReader(fichier))
+
 
 def nettoyer_ligne(ligne):
     """Normalise une ligne brute.
