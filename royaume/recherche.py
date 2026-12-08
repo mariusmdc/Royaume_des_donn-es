@@ -20,6 +20,7 @@ def position_apres(t, x):
             bas = milieu + 1
         else:
             haut = milieu
+    return bas
 
 def compter(t, a, b):
     """Nombre de valeurs de la liste triée t dans [a, b]."""
