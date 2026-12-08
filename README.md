@@ -5,7 +5,7 @@
 Commande à executer :
 
 ```
-python3 j1.py
+python j1.py
 ```
 
 ### Règles de nettoyage :
