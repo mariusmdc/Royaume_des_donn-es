@@ -14,7 +14,25 @@ def tri_fusion(t, key=None):
     """Tri fusion stable, renvoie une nouvelle liste.
 key : fonction qui donne la clé de tri d'un élément, comme pour sorted()
 (par exemple key=cle_classement) ; None : on trie les éléments eux-mêmes."""
-    raise NotImplementedError('J2 : à compléter')
+    if key is None:
+        key = lambda x: x
+    if len(t) <= 1:
+        return list(t)
+    m = len(t) // 2
+    gauche = tri_fusion(t[:m], key)
+    droite = tri_fusion(t[m:], key)
+    return fusion(gauche, droite, key)
+
+def fusion(gauche, droite, key):
+    """Fusionne deux listes triées ; <= garde l'ordre de départ (stabilité)."""
+    r = []
+    i, j = 0, 0
+    while i < len(gauche) and j < len(droite):
+        if key(gauche[i]) <= key(droite[j]):
+            r.append(gauche[i]); i += 1
+        else:
+            r.append(droite[j]); j += 1
+    return r + gauche[i:] + droite[j:]
 
 def cle_classement(c):
     """Région, puis danger décroissant, puis nom."""
@@ -42,3 +60,40 @@ class IndexNiveau:
     def creatures_entre(self, a, b):
         """Créatures de niveau dans [a, b]."""
         raise NotImplementedError('J2 : à compléter')
+
+
+if __name__ == '__main__':
+    # Test rapide : python3 -m royaume.classement
+    from types import SimpleNamespace
+    from royaume.bestiaire import charger_bestiaire
+
+    # 1) Données mock, résultats calculés à la main
+    assert danger(SimpleNamespace(niveau=10, attaque=30, vitesse=5, defense=6)) == 50.0
+    assert danger(SimpleNamespace(niveau=1, attaque=0, vitesse=1, defense=0)) == 1.0
+    print('danger : tests mock OK')
+
+    # tri_fusion : exemple du sujet, entrée non modifiée, nouvelle liste
+    original = [5, 2, 8]
+    assert tri_fusion(original) == [2, 5, 8]
+    assert original == [5, 2, 8], 'la liste d\'entrée a été modifiée'
+    assert tri_fusion([]) == [] and tri_fusion([1]) == [1]
+    un = [1]
+    assert tri_fusion(un) is not un, 'doit renvoyer une NOUVELLE liste'
+    # key + stabilité : tri par longueur, les égaux gardent leur ordre
+    mots = ['bb', 'a', 'cc', 'd', 'ee']
+    assert tri_fusion(mots, key=len) == ['a', 'd', 'bb', 'cc', 'ee']
+    # comparaison avec sorted() sur des données aléatoires
+    import random
+    for _ in range(200):
+        l = [random.randint(0, 20) for _ in range(random.randint(0, 40))]
+        assert tri_fusion(l) == sorted(l)
+        paires = [(random.randint(0, 5), i) for i in range(len(l))]
+        assert tri_fusion(paires, key=lambda p: p[0]) == sorted(paires, key=lambda p: p[0])
+    print('tri_fusion : tests OK')
+
+    # 2) Vraies données issues du bestiaire nettoyé
+    creatures, rapport = charger_bestiaire('donnees/bestiaire.csv')
+    print(rapport)
+    plus_dangereuses = sorted(creatures, key=danger, reverse=True)[:5]
+    for c in plus_dangereuses:
+        print(f'{danger(c):8.2f}  {c.nom} (niv {c.niveau}, atk {c.attaque}, vit {c.vitesse}, def {c.defense})')
