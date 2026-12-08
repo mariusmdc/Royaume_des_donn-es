@@ -18,7 +18,7 @@ key : fonction qui donne la clé de tri d'un élément, comme pour sorted()
 
 def cle_classement(c):
     """Région, puis danger décroissant, puis nom."""
-    raise NotImplementedError('J2 : à compléter')
+    return (c.region, -danger(c), c.nom)
 
 def classer(creatures):
     """Classement complet avec le tri fusion maison."""
