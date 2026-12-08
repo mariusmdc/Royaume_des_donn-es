@@ -7,7 +7,8 @@ from royaume.recherche import position_apres, premiere_position
 
 def danger(c):
     """niveau × (attaque + vitesse) / (défense + 1)."""
-    raise NotImplementedError('J2 : à compléter')
+    danger = c.niveau * (c.attaque + c.vitesse) / (c.defense + 1)
+    return danger
 
 def tri_fusion(t, key=None):
     """Tri fusion stable, renvoie une nouvelle liste.
