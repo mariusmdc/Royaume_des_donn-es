@@ -22,7 +22,7 @@ def cle_classement(c):
 
 def classer(creatures):
     """Classement complet avec le tri fusion maison."""
-    raise NotImplementedError('J2 : à compléter')
+    return tri_fusion(creatures, key=cle_classement)
 
 def top_k_par_region(creatures, k=20):
     """Les k plus dangereuses de chaque région, du plus au moins dangereux.
