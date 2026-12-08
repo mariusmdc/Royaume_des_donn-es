@@ -49,7 +49,13 @@ Un tas-min de taille k par région."""
 
 def tri_comptage_niveau(creatures):
     """Bonus J2 : tri par niveau (1..100), stable."""
-    raise NotImplementedError('J2 : à compléter')
+    cases = [[] for _ in range(101)]
+    for creature in creatures:
+        cases[creature.niveau].append(creature)
+    resultat = []
+    for case in cases:
+        resultat.extend(case)
+    return resultat
 
 class IndexNiveau:
     """Liste triée par niveau, construite une fois."""
@@ -97,3 +103,17 @@ if __name__ == '__main__':
     plus_dangereuses = sorted(creatures, key=danger, reverse=True)[:5]
     for c in plus_dangereuses:
         print(f'{danger(c):8.2f}  {c.nom} (niv {c.niveau}, atk {c.attaque}, vit {c.vitesse}, def {c.defense})')
+
+    # 3) Bonus : tri par comptage vs sorted()
+    from royaume.mesures import mesurer
+    res = tri_comptage_niveau(creatures)
+    ref = sorted(creatures, key=lambda c: c.niveau)
+    assert res == ref and res is not creatures      # même résultat, stable
+    assert all(a is b for a, b in zip(res, ref))
+    print('tri_comptage_niveau : tests OK')
+    gros = [random.choice(creatures) for _ in range(1_000_000)]
+    def meilleur(f, *a, n=5):
+        return min(mesurer(f, *a)[1] for _ in range(n))
+    t1 = meilleur(tri_comptage_niveau, gros)
+    t2 = meilleur(lambda l: sorted(l, key=lambda c: c.niveau), gros)
+    print(f'1 000 000 créatures : comptage {t1:.3f}s, sorted {t2:.3f}s (x{t2/t1:.1f})')
