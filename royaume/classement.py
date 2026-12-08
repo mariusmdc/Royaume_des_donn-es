@@ -45,7 +45,20 @@ def classer(creatures):
 def top_k_par_region(creatures, k=20):
     """Les k plus dangereuses de chaque région, du plus au moins dangereux.
 Un tas-min de taille k par région."""
-    raise NotImplementedError('J2 : à compléter')
+    tas_par_region = defaultdict(list)
+    numero_arrivee = itertools.count()
+
+    for creature in creatures:
+        tas_de_la_region = tas_par_region[creature.region]
+        heapq.heappush(tas_de_la_region, (danger(creature), next(numero_arrivee), creature))
+        if len(tas_de_la_region) > k:
+            heapq.heappop(tas_de_la_region)
+
+    meilleures_par_region = {}
+    for region, tas_de_la_region in tas_par_region.items():
+        creatures_gardees = [creature for _, _, creature in tas_de_la_region]
+        meilleures_par_region[region] = sorted(creatures_gardees, key=cle_classement)
+    return meilleures_par_region
 
 def tri_comptage_niveau(creatures):
     """Bonus J2 : tri par niveau (1..100), stable."""
