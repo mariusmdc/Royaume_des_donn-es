@@ -53,13 +53,17 @@ def tri_comptage_niveau(creatures):
 
 class IndexNiveau:
     """Liste triée par niveau, construite une fois."""
-
     def __init__(self, creatures):
-        raise NotImplementedError('J2 : à compléter')
+        self._creatures = sorted(creatures, key=lambda c: c.niveau)
+        self._niveaux = [c.niveau for c in self._creatures]
 
     def creatures_entre(self, a, b):
         """Créatures de niveau dans [a, b]."""
-        raise NotImplementedError('J2 : à compléter')
+        if a > b:
+            return []
+        debut = premiere_position(self._niveaux, a)
+        fin = position_apres(self._niveaux, b)
+        return self._creatures[debut:fin]
 
 
 if __name__ == '__main__':
