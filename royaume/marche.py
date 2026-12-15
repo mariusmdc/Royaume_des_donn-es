@@ -15,22 +15,49 @@ class TableHachage:
     """Table de hachage à chaînage (exercice 3.1)."""
 
     def __init__(self, m=8):
-        raise NotImplementedError('J3 : à compléter')
+        self.cases = [[] for _ in range(m)]
+        self.taille = 0
+
+    def _indice(self, cle):
+        return hash(cle) % len(self.cases)
+
+    def _agrandir(self):
+        anciennes = [couple for case in self.cases for couple in case]
+        self.cases = [[] for _ in range(2 * len(self.cases))]
+        self.taille = 0
+        for cle, valeur in anciennes:
+            self.put(cle, valeur)
 
     def put(self, cle, valeur):
-        raise NotImplementedError('J3 : à compléter')
+        case = self.cases[self._indice(cle)]
+        for i, (k, v) in enumerate(case):
+            if k == cle:
+                case[i] = (cle, valeur)
+                return
+        case.append((cle, valeur))
+        self.taille += 1
+        if self.taille > 0.75 * len(self.cases):
+            self._agrandir()
 
     def get(self, cle):
-        raise NotImplementedError('J3 : à compléter')
+        case = self.cases[self._indice(cle)]
+        for k, v in case:
+            if k == cle:
+                return v
+        raise KeyError("La clé n'existe pas")
 
     def __contains__(self, cle):
-        raise NotImplementedError('J3 : à compléter')
+        try:
+            self.get(cle)
+        except KeyError:
+            return False
+        return True
 
     def __len__(self):
-        raise NotImplementedError('J3 : à compléter')
+        return self.taille
 
     def plus_longue_chaine(self):
-        raise NotImplementedError('J3 : à compléter')
+        return max(len(case) for case in self.cases)
 
 def index_par_nom(creatures):
     """dict nom -> créature. à construire par recherche."""
