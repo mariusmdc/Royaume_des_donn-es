@@ -48,21 +48,36 @@ def top_butins(creatures, k=10):
     compteur = Counter(c.butin for c in creatures if c.butin)
     return compteur.most_common(k)
  
+
+
+
+
+
+
 class FileQuetes:
     """Quêtes servies par urgence (1 = la plus urgente), puis récompense décroissante
 puis ordre d'arrivée. ajouter et suivante."""
 
     def __init__(self):
-        raise NotImplementedError('J3 : à compléter')
+        self.tas = []                               
+        self.numero_arrivee = itertools.count()
 
     def ajouter(self, quete):
-        raise NotImplementedError('J3 : à compléter')
+        priorite = (quete["urgence"], -quete["recompense"], next(self.numero_arrivee))
+        heapq.heappush(self.tas, (priorite, quete))
 
     def suivante(self):
-        raise NotImplementedError('J3 : à compléter')
+        priorite, quete = heapq.heappop(self.tas)
+        return quete                                
 
     def __len__(self):
-        raise NotImplementedError('J3 : à compléter')
+        return len(self.tas)    
+
+
+
+
+
+
 
 def normaliser_email(email):
     return email.lower().strip()
