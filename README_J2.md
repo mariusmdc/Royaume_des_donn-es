@@ -36,6 +36,10 @@ les n créatures.
 
 ### Comparaison tri fusion / `sorted()`
 
+La mesure a été faite en plusieurs fois lors des tests et en moyenne on obtient :
+
+
+
 | Taille | `tri_fusion` | `sorted()` | Rapport |
 | --- | --- | --- | --- |
 | 1 000 | 0,0046 s | 0,0005 s | 8,5x |
