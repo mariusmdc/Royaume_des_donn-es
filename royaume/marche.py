@@ -1,0 +1,79 @@
+"""J3 · Le marché : hachage, comptage, file de priorité, pseudonymisation.
+"""
+import csv
+import hashlib
+import heapq
+import hmac
+import itertools
+import os
+from collections import Counter, defaultdict
+
+class TableHachage:
+    """Table de hachage à chaînage (exercice 3.1)."""
+
+    def __init__(self, m=8):
+        raise NotImplementedError('J3 : à compléter')
+
+    def put(self, cle, valeur):
+        raise NotImplementedError('J3 : à compléter')
+
+    def get(self, cle):
+        raise NotImplementedError('J3 : à compléter')
+
+    def __contains__(self, cle):
+        raise NotImplementedError('J3 : à compléter')
+
+    def __len__(self):
+        raise NotImplementedError('J3 : à compléter')
+
+    def plus_longue_chaine(self):
+        raise NotImplementedError('J3 : à compléter')
+
+def index_par_nom(creatures):
+    """dict nom -> créature. à construire par recherche."""
+    raise NotImplementedError('J3 : à compléter')
+
+def index_par_type(creatures):
+    """defaultdict type -> liste de créatures."""
+    raise NotImplementedError('J3 : à compléter')
+
+def top_butins(creatures, k=10):
+    """Les k butins les plus fréquents : [(butin, nombre),...]."""
+    raise NotImplementedError('J3 : à compléter')
+
+class FileQuetes:
+    """Quêtes servies par urgence (1 = la plus urgente), puis récompense décroissante
+puis ordre d'arrivée. ajouter et suivante."""
+
+    def __init__(self):
+        raise NotImplementedError('J3 : à compléter')
+
+    def ajouter(self, quete):
+        raise NotImplementedError('J3 : à compléter')
+
+    def suivante(self):
+        raise NotImplementedError('J3 : à compléter')
+
+    def __len__(self):
+        raise NotImplementedError('J3 : à compléter')
+
+def normaliser_email(email):
+    raise NotImplementedError('J3 : à compléter')
+
+def pseudo(email, cle):
+    """Pseudonyme stable : HMAC-SHA256 de l'email normalisé, 16 caractères."""
+    raise NotImplementedError('J3 : à compléter')
+
+def cle_depuis_env(nom='CLE_PSEUDO'):
+    """La clé vit dans une variable d'environnement, jamais dans git."""
+    raise NotImplementedError('J3 : à compléter')
+
+def pseudonymiser_fichier(entree, sortie, cle, colonne='email', retirer=('pseudo',)):
+    """Remplace la colonne email par id_joueur = pseudo(email) et retire les
+colonnes de retirer. En flux.
+Renvoie le nombre de lignes écrites."""
+    raise NotImplementedError('J3 : à compléter')
+
+def attaque_dictionnaire(chemin_hache, candidats):
+    """Exercice 3.4 : retrouve les emails hachés en sha256 sans secret."""
+    raise NotImplementedError('J3 : à compléter')
