@@ -58,6 +58,6 @@ La liste parcourt en moyenne n/2 éléments à chaque recherche. Le dictionnaire
 
 ## Pourquoi HMAC plutôt que SHA-256 simple ?
 
-Un SHA-256 simple est vulnérable à une **attaque par dictionnaire** : si on dispose d'une liste de candidats (emails courants, noms connus), on peut les hacher un par un et comparer avec les valeurs du fichier. C'est exactement ce que fait `attaque_dictionnaire` de l'exercice 3.4.
+Un SHA-256 simple est vulnérable à une attaque par dictionnaire. Càd que si on dispose d'une liste de candidats (emails courants, noms connus), on peut les hacher un par un et comparer avec les valeurs du fichier (pas du tout sécurisé donc).
 
-Avec HMAC, le calcul dépend d'une **clé secrète** connue seulement du royaume. Même avec la liste complète des emails candidats, un attaquant ne peut pas recalculer les identifiants sans la clé. Le pseudonyme reste stable (même email → même identifiant) mais devient impossible à inverser sans la clé.
+C'est pour ça, qu'avec HMAC, le calcul dépend d'une **clé secrète** contenue dans notre fichier .env. Même avec la liste complète des emails candidats, un attaquant ne peut pas recalculer les identifiants sans la clé. Le pseudonyme reste stable (même email → même identifiant) mais devient impossible à inverser ou déchiffre sans la clé.
