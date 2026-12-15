@@ -34,15 +34,22 @@ class TableHachage:
 
 def index_par_nom(creatures):
     """dict nom -> créature. à construire par recherche."""
-    raise NotImplementedError('J3 : à compléter')
+    return {c.nom: c for c in creatures}
 
 def index_par_type(creatures):
     """defaultdict type -> liste de créatures."""
-    raise NotImplementedError('J3 : à compléter')
+    index = defaultdict(list)
+    for c in creatures:
+        index[c.type].append(c)
+    return index
 
 def top_butins(creatures, k=10):
     """Les k butins les plus fréquents : [(butin, nombre),...]."""
-    raise NotImplementedError('J3 : à compléter')
+    compteur = defaultdict(int)
+    for c in creatures:
+        if c.butin:
+            compteur[c.butin] += 1
+    return sorted(compteur.items(), key=lambda x: x[1], reverse=True)[:k]
 
 class FileQuetes:
     """Quêtes servies par urgence (1 = la plus urgente), puis récompense décroissante
