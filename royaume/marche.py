@@ -95,10 +95,7 @@ puis ordre d'arrivée. ajouter et suivante."""
         return quete                                
 
     def __len__(self):
-        return len(self.tas)    
-
-
-
+        return len(self.tas)
 
 def normaliser_email(email):
     return email.lower().strip()
