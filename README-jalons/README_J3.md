@@ -20,7 +20,7 @@ export CLE_PSEUDO="une-longue-phrase-secrete"
 python j3.py
 ```
 
-Affiche les 10 butins les plus fréquents, les 3 premières quêtes à distribuer, et pseudonymise `joueurs.csv`.
+Affiche un exemple des index par nom et par type, les 10 butins les plus fréquents, les 3 premières quêtes à distribuer, pseudonymise `joueurs.csv` dans `donnees/joueurs_pseudonymises.csv` (ignoré par git), puis compare le temps de 10 000 recherches par nom dans une liste et dans le dictionnaire.
 
 ---
 
@@ -33,7 +33,11 @@ Affiche les 10 butins les plus fréquents, les 3 premières quêtes à distribue
 | `top_butins` | O(n + k log k) | une passe pour compter (O(n)), `most_common(k)` trie seulement k éléments |
 | `FileQuetes.ajouter` | O(log n) | `heappush` remonte l'élément dans le tas, au plus log n comparaisons |
 | `FileQuetes.suivante` | O(log n) | `heappop` retire la racine et réorganise le tas en O(log n) |
-| `pseudonymiser_fichier` | O(n) | traitement ligne par ligne, HMAC en O(1) par ligne |
+| `FileQuetes.__len__` | O(1) | Python connaît directement la longueur de la liste du tas |
+| `normaliser_email` | O(1) | `strip` et `lower` sur un email de longueur bornée |
+| `pseudo` | O(1) | un HMAC-SHA256 sur un email de longueur bornée, puis on garde 16 caractères |
+| `cle_depuis_env` | O(1) | une lecture dans `os.environ` (un dictionnaire) |
+| `pseudonymiser_fichier` | O(n) | traitement ligne par ligne, HMAC en O(1) par ligne ; le fichier n'est jamais chargé en entier, donc mémoire O(1) |
 
 **Pourquoi `ajouter` et `suivante` sont en O(log n) ?** Un tas est un arbre binaire presque complet de hauteur log n. Ajouter un élément revient à le placer en bas puis à le faire remonter (au plus log n échanges). Retirer la racine revient à mettre le dernier élément à la racine puis à le faire descendre (au plus log n échanges).
 
@@ -43,12 +47,12 @@ Affiche les 10 butins les plus fréquents, les 3 premières quêtes à distribue
 
 | Méthode | 10 000 recherches | Complexité par recherche |
 | --- | --- | --- |
-| Liste (parcours linéaire) | ~2.168 s | O(n) |
-| Dictionnaire (`index_par_nom`) | ~0.003 s | O(1) |
+| Liste (parcours linéaire) | 0,91 s | O(n) |
+| Dictionnaire (`index_par_nom`) | 0,0003 s | O(1) |
 
-*(Remplacer les X par les valeurs mesurées après exécution de `j3.py`)*
+Mesures faites avec `mesurer`, médiane de 3 essais (Python 3.14). Le dictionnaire est environ 3 000 fois plus rapide.
 
-La liste parcourt en moyenne n/2 éléments à chaque recherche. Le dictionnaire calcule un hash de la clé et accède directement à la case correspondante, indépendamment de la taille. Avec 9 864 créatures et 10 000 recherches, l'écart est donc d'un facteur proche de n/2 ≈ 5 000.
+La liste parcourt en moyenne n/2 éléments à chaque recherche. Le dictionnaire calcule un hash de la clé et accède directement à la case correspondante, indépendamment de la taille. Avec 9 864 créatures, une recherche dans la liste fait en moyenne n/2 ≈ 5 000 comparaisons contre une seule pour le dictionnaire. On mesure un écart d'environ 3 000 et non 5 000, car un accès au dictionnaire coûte un peu plus qu'une simple comparaison (calcul du hash). L'ordre de grandeur est le même, et l'écart grandirait encore avec un bestiaire plus grand.
 
 ---
 
