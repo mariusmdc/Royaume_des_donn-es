@@ -45,11 +45,8 @@ def index_par_type(creatures):
 
 def top_butins(creatures, k=10):
     """Les k butins les plus fréquents : [(butin, nombre),...]."""
-    compteur = defaultdict(int)
-    for c in creatures:
-        if c.butin:
-            compteur[c.butin] += 1
-    return sorted(compteur.items(), key=lambda x: x[1], reverse=True)[:k]
+    compteur = Counter(c.butin for c in creatures if c.butin)
+    return compteur.most_common(k)
 
 class FileQuetes:
     """Quêtes servies par urgence (1 = la plus urgente), puis récompense décroissante
