@@ -88,7 +88,24 @@ def pseudonymiser_fichier(entree, sortie, cle, colonne='email', retirer=('pseudo
     """Remplace la colonne email par id_joueur = pseudo(email) et retire les
 colonnes de retirer. En flux.
 Renvoie le nombre de lignes écrites."""
-    raise NotImplementedError('J3 : à compléter')
+    with open(entree, encoding="utf-8", newline="") as f_in, \
+            open(sortie, "w", encoding="utf-8", newline="") as f_out:
+
+        lecteur = csv.DictReader(f_in)
+        colonnes = ["id_joueur" if c == colonne else c
+                    for c in lecteur.fieldnames if c not in retirer]
+
+        ecrivain = csv.DictWriter(f_out, fieldnames=colonnes)
+        ecrivain.writeheader()
+
+        nb_lignes = 0
+        for ligne in lecteur:
+            nouvelle = {c: ligne[c] for c in colonnes if c != "id_joueur"}
+            nouvelle["id_joueur"] = pseudo(ligne[colonne], cle)
+            ecrivain.writerow(nouvelle)
+            nb_lignes += 1
+
+    return nb_lignes
 
 def attaque_dictionnaire(chemin_hache, candidats):
     """Exercice 3.4 : retrouve les emails hachés en sha256 sans secret."""
