@@ -3,3 +3,6 @@ numpy
 scikit-learn
 matplotlib
 pandas
+
+# J3 : lecture de la clé secrète depuis .env
+python-dotenv
