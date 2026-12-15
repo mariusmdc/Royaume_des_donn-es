@@ -8,34 +8,11 @@ from royaume.bestiaire import charger_bestiaire
 from royaume.marche import (index_par_nom, index_par_type, top_butins, FileQuetes,
                             cle_depuis_env, pseudonymiser_fichier)
 from royaume.mesures import mesurer
-import random
-import time
 
 NB_RECHERCHES = 10_000
 NB_ESSAIS = 3
 
 creatures, _ = charger_bestiaire("donnees/bestiaire.csv")
-<<<<<<< HEAD
-
-# Mesure liste vs dictionnaire
-noms = [c.nom for c in creatures]
-index = index_par_nom(creatures)
-echantillon = random.choices(noms, k=10_000)
-
-debut = time.perf_counter()
-for nom in echantillon:
-    next((c for c in creatures if c.nom == nom), None)
-t_liste = time.perf_counter() - debut
-
-debut = time.perf_counter()
-for nom in echantillon:
-    index.get(nom)
-t_dict = time.perf_counter() - debut
-
-print(f"Liste  : {t_liste:.3f} s")
-print(f"Dict   : {t_dict:.3f} s")
-print(f"Rapport: x{t_liste/t_dict:.0f}")
-=======
 print(f"Bestiaire chargé : {len(creatures)} créatures")
 
 # 1. Index par nom et par type
@@ -102,4 +79,3 @@ print(f"=== {NB_RECHERCHES} recherches par nom (médiane de {NB_ESSAIS} essais) 
 print(f"liste        : {mediane_liste:.4f} s")
 print(f"dictionnaire : {mediane_dict:.4f} s")
 print(f"le dictionnaire est {mediane_liste / mediane_dict:.0f} fois plus rapide")
->>>>>>> df61ff3ce2a2928a636a5ca4d351ff1bf2ff8996
