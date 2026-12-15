@@ -7,6 +7,9 @@ import hmac
 import itertools
 import os
 from collections import Counter, defaultdict
+from dotenv import load_dotenv
+
+load_dotenv()
 
 class TableHachage:
     """Table de hachage à chaînage (exercice 3.1)."""
@@ -66,7 +69,11 @@ def pseudo(email, cle):
 
 def cle_depuis_env(nom='CLE_PSEUDO'):
     """La clé vit dans une variable d'environnement, jamais dans git."""
-    raise NotImplementedError('J3 : à compléter')
+    if nom not in os.environ:
+        raise KeyError(
+            f"La clé {nom} est manquante variables d'environnement."
+        )
+    return os.environ[nom].encode('utf-8')
 
 def pseudonymiser_fichier(entree, sortie, cle, colonne='email', retirer=('pseudo',)):
     """Remplace la colonne email par id_joueur = pseudo(email) et retire les
