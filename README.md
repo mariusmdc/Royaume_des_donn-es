@@ -1,5 +1,7 @@
 # Projet Royaume des données
 
-## [Jalon 1](./README_J1.md)
+## [Jalon 1](./README-jalons/README_J1.md)
 
-## [Jalon 2](./README_J2.md)
+## [Jalon 2](./README-jalons/README_J2.md)
+
+## [Jalon 3](./README-jalons/README_J3.md)
