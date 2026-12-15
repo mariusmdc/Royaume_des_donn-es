@@ -60,6 +60,25 @@ Un tas-min de taille k par région."""
         meilleures_par_region[region] = sorted(creatures_gardees, key=cle_classement)
     return meilleures_par_region
 
+def index_par_type(creatures):
+    """Renvoie un defaultdict(list) type -> [Creature]."""
+    index = defaultdict(list)
+    for c in creatures:
+        index[c.type].append(c)
+    return index
+
+def top_butins(creatures, k=10):
+    """Renvoie les k butins les plus fréquents sous forme de [(butin, nombre)]."""
+    compteur = defaultdict(int)
+    for c in creatures:
+        if c.butin:
+            compteur[c.butin] += 1
+    return sorted(compteur.items(), key=lambda x: x[1], reverse=True)[:k]
+
+def index_par_nom(creatures):
+    """Renvoie un dictionnaire nom -> Creature."""
+    return {c.nom: c for c in creatures}
+
 def tri_comptage_niveau(creatures):
     """Bonus J2 : tri par niveau (1..100), stable."""
     cases = [[] for _ in range(101)]
@@ -75,6 +94,8 @@ class IndexNiveau:
     def __init__(self, creatures):
         self._creatures = sorted(creatures, key=lambda c: c.niveau)
         self._niveaux = [c.niveau for c in self._creatures]
+
+
 
     def creatures_entre(self, a, b):
         """Créatures de niveau dans [a, b]."""
