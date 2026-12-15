@@ -2,7 +2,7 @@
 
 ## Lancer le jalon
 
-### Définir la clé secrète (à faire à chaque nouvelle session de terminal)
+### Définir la clé secrète (à faire à chaque nouvelle session de terminal ou compléter/créer le fichier .env pour utiliser dotenv)
 
 PowerShell (Windows) :
 ```
