@@ -65,7 +65,9 @@ def normaliser_email(email):
 
 def pseudo(email, cle):
     """Pseudonyme stable : HMAC-SHA256 de l'email normalisé, 16 caractères."""
-    raise NotImplementedError('J3 : à compléter')
+    return hmac.new(
+        cle, normaliser_email(email).encode(), hashlib.sha256
+    ).hexdigest()[:16]
 
 def cle_depuis_env(nom='CLE_PSEUDO'):
     """La clé vit dans une variable d'environnement, jamais dans git."""
