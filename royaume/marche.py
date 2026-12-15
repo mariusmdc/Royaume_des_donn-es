@@ -47,9 +47,6 @@ def top_butins(creatures, k=10):
     """Les k butins les plus fréquents : [(butin, nombre),...]."""
     compteur = Counter(c.butin for c in creatures if c.butin)
     return compteur.most_common(k)
- 
-
-
 
 
 
@@ -72,9 +69,6 @@ puis ordre d'arrivée. ajouter et suivante."""
 
     def __len__(self):
         return len(self.tas)    
-
-
-
 
 
 
