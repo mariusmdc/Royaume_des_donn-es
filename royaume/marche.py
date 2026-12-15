@@ -61,12 +61,12 @@ puis ordre d'arrivée. ajouter et suivante."""
         raise NotImplementedError('J3 : à compléter')
 
 def normaliser_email(email):
-    return email.lower().strip().encode()
+    return email.lower().strip()
 
 def pseudo(email, cle):
     """Pseudonyme stable : HMAC-SHA256 de l'email normalisé, 16 caractères."""
     return hmac.new(
-        cle, email, hashlib.sha256
+        cle, normaliser_email(email).encode(), hashlib.sha256
     ).hexdigest()[:16]
 
 def cle_depuis_env(nom='CLE_PSEUDO'):
