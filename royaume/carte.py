@@ -114,3 +114,35 @@ def chemin(parent, arrivee):
         arrivee = parent[arrivee]
         chemin.append(arrivee)
     return chemin[::-1]
+
+"""J5 · La caravane : les fonctions à ajouter à royaume/carte.py.
+
+Copiez tout ce qui suit à la fin de votre fichier royaume/carte.py,
+puis supprimez ce fichier. Les imports nécessaires y sont déjà.
+"""
+
+
+def dijkstra(carte, depart, arrivee=None):
+    """Distances minimales depuis depart.
+Si arrivee est donnée, on s'arrête dès qu'elle sort du tas."""
+    raise NotImplementedError('J5 : à compléter')
+
+def vol_oiseau(carte, a, b):
+    raise NotImplementedError('J5 : à compléter')
+
+def a_star(carte, depart, arrivee):
+    """A* avec la distance à vol d'oiseau. Renvoie (cout, villes, nb_explores)."""
+    raise NotImplementedError('J5 : à compléter')
+
+def nb_explores_dijkstra(carte, depart, arrivee):
+    """Nombre de villes sorties du tas par Dijkstra avec arrêt anticipé."""
+    raise NotImplementedError('J5 : à compléter')
+
+def itineraire(carte, depart, arrivee):
+    """Itinéraire le moins cher : (cout, villes). Fonction du tournoi."""
+    raise NotImplementedError('J5 : à compléter')
+
+def cout_dangereux(carte, danger_region):
+    """Bonus J5 : nouvelle carte où chaque route coûte distance + danger moyen
+de la région d'arrivée (moyenne des deux extrémités)."""
+    raise NotImplementedError('J5 : à compléter')
