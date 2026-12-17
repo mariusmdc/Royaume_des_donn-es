@@ -1,0 +1,27 @@
+"""J5 · L'ordre des quêtes (tri topologique) et la tournée de la caravane.
+"""
+import json
+import math
+from collections import deque
+from royaume.carte import itineraire
+
+class CycleErreur(ValueError):
+    """Levée quand un cycle rend l'ordre impossible ; .bloquees donne les quêtes jamais libérées
+    (celles du cycle et celles qui en dépendent)."""
+
+    def __init__(self, bloquees):
+        super().__init__(f"cycle de dépendances : {len(bloquees)} quêtes jamais libérées ({', '.join(bloquees)})")
+        self.bloquees = bloquees
+
+def charger_quetes(chemin):
+    """quetes.json -> dict id -> quête."""
+    raise NotImplementedError('J5 : à compléter')
+
+def ordre_quetes(quetes):
+    """Algorithme de Kahn : chaque quête après ses prérequis.
+Lève CycleErreur si c'est impossible (il reste des quêtes jamais libérées)."""
+    raise NotImplementedError('J5 : à compléter')
+
+def tournee(carte, quetes, ordre, depart='Port-Ciel'):
+    """Visite les villes des quêtes dans l'ordre. Renvoie (cout_total, villes)."""
+    raise NotImplementedError('J5 : à compléter')

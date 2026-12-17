@@ -1,0 +1,420 @@
+[
+  {
+    "id": "Q01",
+    "titre": "Explorer la caravane",
+    "ville": "Sableval",
+    "urgence": 4,
+    "recompense": 360,
+    "prerequis": [
+      "Q14",
+      "Q38",
+      "Q39"
+    ]
+  },
+  {
+    "id": "Q02",
+    "titre": "Sauver les semences",
+    "ville": "Roche-Bourgmer",
+    "urgence": 3,
+    "recompense": 600,
+    "prerequis": [
+      "Q12",
+      "Q28",
+      "Q35"
+    ]
+  },
+  {
+    "id": "Q03",
+    "titre": "Explorer la caravane",
+    "ville": "Sable-Pierrecourt",
+    "urgence": 3,
+    "recompense": 410,
+    "prerequis": [
+      "Q19",
+      "Q29"
+    ]
+  },
+  {
+    "id": "Q04",
+    "titre": "Cartographier le phare",
+    "ville": "Brise-Sablemont",
+    "urgence": 3,
+    "recompense": 990,
+    "prerequis": [
+      "Q10"
+    ]
+  },
+  {
+    "id": "Q05",
+    "titre": "Explorer la caravane",
+    "ville": "Étoile-Lacbrume",
+    "urgence": 5,
+    "recompense": 990,
+    "prerequis": []
+  },
+  {
+    "id": "Q06",
+    "titre": "Négocier avec le phare",
+    "ville": "Étoile-Pierregarde",
+    "urgence": 5,
+    "recompense": 590,
+    "prerequis": [
+      "Q14",
+      "Q20"
+    ]
+  },
+  {
+    "id": "Q07",
+    "titre": "Cartographier la source sacrée",
+    "ville": "Étoile-Pierregarde",
+    "urgence": 2,
+    "recompense": 840,
+    "prerequis": [
+      "Q20",
+      "Q30"
+    ]
+  },
+  {
+    "id": "Q08",
+    "titre": "Négocier avec la forge",
+    "ville": "Portbourg",
+    "urgence": 3,
+    "recompense": 860,
+    "prerequis": [
+      "Q02",
+      "Q07",
+      "Q18"
+    ]
+  },
+  {
+    "id": "Q09",
+    "titre": "Livrer le marchand",
+    "ville": "Sombrebrume",
+    "urgence": 2,
+    "recompense": 380,
+    "prerequis": [
+      "Q20"
+    ]
+  },
+  {
+    "id": "Q10",
+    "titre": "Purifier le marchand",
+    "ville": "Portpin",
+    "urgence": 1,
+    "recompense": 500,
+    "prerequis": []
+  },
+  {
+    "id": "Q11",
+    "titre": "Explorer les semences",
+    "ville": "Port-Ciel",
+    "urgence": 4,
+    "recompense": 290,
+    "prerequis": []
+  },
+  {
+    "id": "Q12",
+    "titre": "Livrer les marais",
+    "ville": "Étoiledor",
+    "urgence": 1,
+    "recompense": 990,
+    "prerequis": [
+      "Q21"
+    ]
+  },
+  {
+    "id": "Q13",
+    "titre": "Livrer le marchand",
+    "ville": "Port-Ciel",
+    "urgence": 4,
+    "recompense": 790,
+    "prerequis": [
+      "Q07",
+      "Q37"
+    ]
+  },
+  {
+    "id": "Q14",
+    "titre": "Livrer les marais",
+    "ville": "Montlys",
+    "urgence": 3,
+    "recompense": 880,
+    "prerequis": [
+      "Q07",
+      "Q32"
+    ]
+  },
+  {
+    "id": "Q15",
+    "titre": "Protéger le grimoire perdu",
+    "ville": "Portdor",
+    "urgence": 5,
+    "recompense": 230,
+    "prerequis": [
+      "Q12"
+    ]
+  },
+  {
+    "id": "Q16",
+    "titre": "Négocier avec le phare",
+    "ville": "Montvent",
+    "urgence": 2,
+    "recompense": 730,
+    "prerequis": [
+      "Q18",
+      "Q29"
+    ]
+  },
+  {
+    "id": "Q17",
+    "titre": "Livrer le phare",
+    "ville": "Étoile-Sablefleur",
+    "urgence": 2,
+    "recompense": 350,
+    "prerequis": []
+  },
+  {
+    "id": "Q18",
+    "titre": "Cartographier le marchand",
+    "ville": "Roche-Montgarde",
+    "urgence": 2,
+    "recompense": 840,
+    "prerequis": [
+      "Q17",
+      "Q21",
+      "Q37"
+    ]
+  },
+  {
+    "id": "Q19",
+    "titre": "Escorter les semences",
+    "ville": "Guéombre",
+    "urgence": 4,
+    "recompense": 460,
+    "prerequis": [
+      "Q14",
+      "Q30"
+    ]
+  },
+  {
+    "id": "Q20",
+    "titre": "Explorer la forge",
+    "ville": "Sableval",
+    "urgence": 5,
+    "recompense": 730,
+    "prerequis": [
+      "Q27"
+    ]
+  },
+  {
+    "id": "Q21",
+    "titre": "Escorter le marchand",
+    "ville": "Pontpin",
+    "urgence": 1,
+    "recompense": 280,
+    "prerequis": [
+      "Q14",
+      "Q30"
+    ]
+  },
+  {
+    "id": "Q22",
+    "titre": "Escorter le troll du pont",
+    "ville": "Givrevent",
+    "urgence": 2,
+    "recompense": 540,
+    "prerequis": [
+      "Q09",
+      "Q12",
+      "Q34"
+    ]
+  },
+  {
+    "id": "Q23",
+    "titre": "Chasser la mine abandonnée",
+    "ville": "Pont-Clairombre",
+    "urgence": 1,
+    "recompense": 330,
+    "prerequis": [
+      "Q25"
+    ]
+  },
+  {
+    "id": "Q24",
+    "titre": "Sauver le grimoire perdu",
+    "ville": "Sombrelys",
+    "urgence": 2,
+    "recompense": 400,
+    "prerequis": [
+      "Q08",
+      "Q39"
+    ]
+  },
+  {
+    "id": "Q25",
+    "titre": "Cartographier l’héritière",
+    "ville": "Ombre-Bourgrive",
+    "urgence": 1,
+    "recompense": 520,
+    "prerequis": [
+      "Q37"
+    ]
+  },
+  {
+    "id": "Q26",
+    "titre": "Explorer la caravane",
+    "ville": "Pontbourg",
+    "urgence": 2,
+    "recompense": 780,
+    "prerequis": [
+      "Q15",
+      "Q28"
+    ]
+  },
+  {
+    "id": "Q27",
+    "titre": "Négocier avec la caravane",
+    "ville": "Sable-Guémont",
+    "urgence": 4,
+    "recompense": 420,
+    "prerequis": [
+      "Q08",
+      "Q12",
+      "Q34"
+    ]
+  },
+  {
+    "id": "Q28",
+    "titre": "Retrouver la source sacrée",
+    "ville": "Givrepin",
+    "urgence": 4,
+    "recompense": 890,
+    "prerequis": [
+      "Q32",
+      "Q36"
+    ]
+  },
+  {
+    "id": "Q29",
+    "titre": "Livrer la mine abandonnée",
+    "ville": "Fortvent",
+    "urgence": 2,
+    "recompense": 530,
+    "prerequis": [
+      "Q20",
+      "Q30"
+    ]
+  },
+  {
+    "id": "Q30",
+    "titre": "Protéger l’héritière",
+    "ville": "Mont-Cendredor",
+    "urgence": 1,
+    "recompense": 210,
+    "prerequis": [
+      "Q20",
+      "Q36"
+    ]
+  },
+  {
+    "id": "Q31",
+    "titre": "Retrouver les semences",
+    "ville": "Brise-Bourgval",
+    "urgence": 2,
+    "recompense": 790,
+    "prerequis": [
+      "Q15",
+      "Q19"
+    ]
+  },
+  {
+    "id": "Q32",
+    "titre": "Purifier le grimoire perdu",
+    "ville": "Briseval",
+    "urgence": 2,
+    "recompense": 390,
+    "prerequis": [
+      "Q09",
+      "Q20",
+      "Q36"
+    ]
+  },
+  {
+    "id": "Q33",
+    "titre": "Livrer les semences",
+    "ville": "Ombre-Pierremont",
+    "urgence": 2,
+    "recompense": 330,
+    "prerequis": [
+      "Q26",
+      "Q29"
+    ]
+  },
+  {
+    "id": "Q34",
+    "titre": "Livrer les marais",
+    "ville": "Ombre-Valaube",
+    "urgence": 5,
+    "recompense": 860,
+    "prerequis": []
+  },
+  {
+    "id": "Q35",
+    "titre": "Chasser l’héritière",
+    "ville": "Givre-Portlune",
+    "urgence": 1,
+    "recompense": 970,
+    "prerequis": [
+      "Q32"
+    ]
+  },
+  {
+    "id": "Q36",
+    "titre": "Escorter la mine abandonnée",
+    "ville": "Bourgflamme",
+    "urgence": 5,
+    "recompense": 460,
+    "prerequis": [
+      "Q20"
+    ]
+  },
+  {
+    "id": "Q37",
+    "titre": "Retrouver le marchand",
+    "ville": "Mont-Valrive",
+    "urgence": 1,
+    "recompense": 300,
+    "prerequis": [
+      "Q14"
+    ]
+  },
+  {
+    "id": "Q38",
+    "titre": "Livrer les semences",
+    "ville": "Clair-Boisfleur",
+    "urgence": 4,
+    "recompense": 960,
+    "prerequis": [
+      "Q24",
+      "Q36"
+    ]
+  },
+  {
+    "id": "Q39",
+    "titre": "Protéger le troll du pont",
+    "ville": "Étoile-Bourgfleur",
+    "urgence": 5,
+    "recompense": 110,
+    "prerequis": [
+      "Q15"
+    ]
+  },
+  {
+    "id": "Q40",
+    "titre": "Explorer le grimoire perdu",
+    "ville": "Fort-Rochebrume",
+    "urgence": 3,
+    "recompense": 290,
+    "prerequis": []
+  }
+]
