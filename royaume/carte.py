@@ -110,7 +110,7 @@ def chemin(parent, arrivee):
     if arrivee not in parent:
         return []
     chemin = [arrivee]
-    while arrivee in parent:
+    while parent[arrivee] is not None:
         arrivee = parent[arrivee]
         chemin.append(arrivee)
     return chemin[::-1]
