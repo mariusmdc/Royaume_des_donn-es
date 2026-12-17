@@ -15,7 +15,9 @@ class CycleErreur(ValueError):
 
 def charger_quetes(chemin):
     """quetes.json -> dict id -> quête."""
-    raise NotImplementedError('J5 : à compléter')
+    with open(chemin, encoding="utf-8") as f:
+        liste_quetes = json.load(f)
+    return {quete["id"]: quete for quete in liste_quetes}
 
 def ordre_quetes(quetes):
     """Algorithme de Kahn : chaque quête après ses prérequis.
