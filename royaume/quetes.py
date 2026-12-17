@@ -20,7 +20,27 @@ def charger_quetes(chemin):
 def ordre_quetes(quetes):
     """Algorithme de Kahn : chaque quête après ses prérequis.
 Lève CycleErreur si c'est impossible (il reste des quêtes jamais libérées)."""
-    raise NotImplementedError('J5 : à compléter')
+    nb_prerequis = {}
+    debloque = {}
+    for identifiant, quete in quetes.items():
+        nb_prerequis[identifiant] = len(quete["prerequis"])
+        debloque[identifiant] = []
+    for identifiant, quete in quetes.items():
+        for prerequis in quete["prerequis"]:
+            debloque[prerequis].append(identifiant)
+    file = deque(identifiant for identifiant in quetes if nb_prerequis[identifiant] == 0)
+    ordre = []
+    while file:
+        identifiant = file.popleft()
+        ordre.append(identifiant)
+        for suivante in debloque[identifiant]:
+            nb_prerequis[suivante] -= 1
+            if nb_prerequis[suivante] == 0:
+                file.append(suivante)
+    if len(ordre) < len(quetes):
+        bloquees = sorted(identifiant for identifiant in quetes if nb_prerequis[identifiant] > 0)
+        raise CycleErreur(bloquees)
+    return ordre
 
 def tournee(carte, quetes, ordre, depart='Port-Ciel'):
     """Visite les villes des quêtes dans l'ordre. Renvoie (cout_total, villes)."""
