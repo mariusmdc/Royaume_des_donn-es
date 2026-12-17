@@ -65,10 +65,11 @@ def bfs_etapes(carte, depart):
     file = deque([depart])
     while file:
         u = file.popleft()
-        for v in carte[u]:
+        for v, _ in carte.voisins(u):
             if v not in dist:
                 dist[v] = dist[u] + 1
                 file.append(v)
+    return dist
 
 def atteignables(carte, depart, k):
     """Villes à k étapes ou moins : dict ville -> étapes."""
