@@ -80,7 +80,8 @@ def bfs_etapes(carte, depart):
 
 def atteignables(carte, depart, k):
     """Villes à k étapes ou moins : dict ville -> étapes."""
-    raise NotImplementedError('J4 : à compléter')
+    etapes = bfs_etapes(carte, depart)  
+    return {ville: nb for ville, nb in etapes.items() if nb <= k}  
 
 def itineraire_etapes(carte, depart, arrivee):
     """Itinéraire avec le moins de routes (BFS + parent). [] si inaccessible."""
