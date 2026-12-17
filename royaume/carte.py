@@ -147,7 +147,27 @@ def vol_oiseau(carte, a, b):
 
 def a_star(carte, depart, arrivee):
     """A* avec la distance à vol d'oiseau. Renvoie (cout, villes, nb_explores)."""
-    raise NotImplementedError('J5 : à compléter')
+    if depart not in carte or arrivee not in carte:
+        return (math.inf, [], 0)
+    cout_g = {depart: 0.0}
+    parent = {depart: None}
+    tas = [(vol_oiseau(carte, depart, arrivee), 0.0, depart)]
+    nb_explores = 0
+    while tas:
+        _, g, u = heapq.heappop(tas)
+        if g > cout_g.get(u, math.inf):
+            continue
+        nb_explores += 1
+        if u == arrivee:
+            return (cout_g[arrivee], chemin(parent, arrivee), nb_explores)
+        for v, poids in carte.voisins(u):
+            ng = g + poids
+            if ng < cout_g.get(v, math.inf):
+                cout_g[v] = ng
+                parent[v] = u
+                f = ng + vol_oiseau(carte, v, arrivee)
+                heapq.heappush(tas, (f, ng, v))
+    return (math.inf, [], nb_explores)
 
 def nb_explores_dijkstra(carte, depart, arrivee):
     """Nombre de villes sorties du tas par Dijkstra avec arrêt anticipé."""
