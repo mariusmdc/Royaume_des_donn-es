@@ -11,34 +11,47 @@ class Carte:
     """Graphe non orienté pondéré, en liste d'adjacence."""
 
     def __init__(self):
-        raise NotImplementedError('J4 : à compléter')
+        self._adj = {}  
+        self._nb_routes = 0
 
     def ajouter_ville(self, ville, x=None, y=None, region=None):
-        raise NotImplementedError('J4 : à compléter')
+        if ville not in self._adj:
+            self._adj[ville] = []
 
     def ajouter_route(self, a, b, distance):
-        raise NotImplementedError('J4 : à compléter')
+        self.ajouter_ville(a)
+        self.ajouter_ville(b)
+        self._adj[a].append((b, distance))
+        self._adj[b].append((a, distance))
+        self._nb_routes += 1
 
     def voisins(self, ville):
-        """Liste de couples (ville voisine, distance)."""
-        raise NotImplementedError('J4 : à compléter')
+        return self._adj.get(ville, [])
 
     def villes(self):
-        raise NotImplementedError('J4 : à compléter')
+        return list(self._adj)
 
     def nb_routes(self):
-        raise NotImplementedError('J4 : à compléter')
+        return self._nb_routes
 
     def __len__(self):
-        raise NotImplementedError('J4 : à compléter')
+        return len(self._adj)
 
     def __contains__(self, ville):
-        raise NotImplementedError('J4 : à compléter')
+        return ville in self._adj
 
 def charger_carte(chemin_carte, chemin_villes=None):
     """carte.csv : ville_a,ville_b,distance sans en-tête.
 villes.csv : ville,x,y,region avec en-tête."""
-    raise NotImplementedError('J4 : à compléter')
+    carte = Carte()
+    with open(chemin_carte, encoding='utf-8') as f:
+        for ligne in csv.reader(f):
+            carte.ajouter_route(ligne[0], ligne[1], float(ligne[2]))
+    if chemin_villes:
+        with open(chemin_villes, encoding='utf-8') as f:
+            for row in csv.DictReader(f):
+                carte.ajouter_ville(row['ville'], x=row.get('x'), y=row.get('y'), region=row.get('region'))
+    return carte
 
 def retirer_routes(carte, chemin_coupures):
     """Copie de la carte sans les routes de routes_coupees.csv (ville_a,ville_b)."""

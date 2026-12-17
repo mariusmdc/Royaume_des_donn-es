@@ -37,7 +37,7 @@ def nettoyer_ligne(ligne):
 Renvoie un dict (valeurs manquantes ou impossibles à None), ou None si la
 ligne est inutilisable (nom, type ou niveau absent, niveau hors 1..100)."""
     nom = ligne['nom'].strip()
-    type_creature = ligne['type'].strip().lower()
+    type_creature = ligne['type'].strip()
 
     try:
         niveau = int(ligne['niveau'])
@@ -84,49 +84,22 @@ def nettoyer(lignes):
     propres = [r for l in lignes if (r := nettoyer_ligne(l)) is not None]
     rejetees = len(lignes) - len(propres)
 
-    vus = {(l["nom"].lower(), l["type"]): l for l in reversed(propres)}
+    vus = {l["nom"]: l for l in reversed(propres)}
     doublons = len(propres) - len(vus)
     propres = list(vus.values())
 
-    valeurs = {}
-    frequences = {}
-    for l in propres:
-        for col in STATS:
-            if l[col] is not None:
-                valeurs.setdefault((l["type"], col), []).append(l[col])
-        for col in ("region", "butin"):
-            if l[col] is not None:
-                frequences.setdefault((l["type"], col), Counter())[l[col]] += 1
-
-    medianes_globales = {col: statistics.median(l[col] for l in propres if l[col] is not None)
-                         for col in STATS}
-
-    def remplacement(type_creature, col):
-        if col in STATS:
-            connues = valeurs.get((type_creature, col))
-            return int(statistics.median(connues)) if connues else int(medianes_globales[col])
-        compteur = frequences.get((type_creature, col))
-        return compteur.most_common(1)[0][0] if compteur else "inconnu"
-
-    remplacements = {"stats_remplacees": 0, "regions_remplacees": 0, "butins_remplaces": 0}
-    cle_rapport = {"region": "regions_remplacees", "butin": "butins_remplaces"}
-    for l in propres:
-        for col in (*STATS, "region", "butin"):
+    none_remplaces = 0
+    for col in STATS:
+        med = {t: statistics.median(l[col] for l in propres if l[col] is not None and l["type"] == t)
+               for t in {l["type"] for l in propres}}
+        for l in propres:
             if l[col] is None:
-                l[col] = remplacement(l["type"], col)
-                remplacements[cle_rapport.get(col, "stats_remplacees")] += 1
+                l[col] = int(med.get(l["type"], 0)); none_remplaces += 1
 
-    rapport = {
-        "lignes_brutes": len(lignes),
-        "rejetees": rejetees,
-        "doublons": doublons,
-        **remplacements,
-        "puissances_inconnues": sum(1 for l in propres if l["puissance"] is None),
-        "creatures": len(propres),
-    }
-    return [Creature(**l) for l in propres], rapport
+    return [Creature(**l) for l in propres], {"lignes_brutes": len(lignes), "rejetees": rejetees, "doublons": doublons, "none_remplaces": none_remplaces}
+
 
 def charger_bestiaire(chemin):
     """charger_brut puis nettoyer. Renvoie (creatures, rapport)."""
     lignes = charger_brut(chemin)
-    return nettoyer(lignes)
+    nettoyer(lignes)
