@@ -125,7 +125,9 @@ Si arrivee est donnée, on s'arrête dès qu'elle sort du tas."""
         d, u = heapq.heappop(tas)
         if d > dist[u]:
             continue
-        for v, poids in carte[u]:
+        if u == arrivee:
+            break
+        for v, poids in carte.voisins(u):
             nd = d + poids
             if nd < dist.get(v, float("inf")):
                 dist[v] = nd
