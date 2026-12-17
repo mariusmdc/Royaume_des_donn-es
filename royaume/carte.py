@@ -85,7 +85,15 @@ def atteignables(carte, depart, k):
 
 def itineraire_etapes(carte, depart, arrivee):
     """Itinéraire avec le moins de routes (BFS + parent). [] si inaccessible."""
-    raise NotImplementedError('J4 : à compléter')
+    parent = {depart: None}
+    file = deque([depart])
+    while file:
+        ville = file.popleft()
+        for voisin, _ in carte.voisins(ville):
+            if voisin not in parent:
+                parent[voisin] = ville
+                file.append(voisin)
+    return chemin(parent, arrivee)
 
 def composantes(carte):
     """Liste des îlots (ensembles de villes), du plus grand au plus petit."""
