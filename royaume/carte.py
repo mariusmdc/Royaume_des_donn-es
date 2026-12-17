@@ -115,12 +115,6 @@ def chemin(parent, arrivee):
         chemin.append(arrivee)
     return chemin[::-1]
 
-"""J5 · La caravane : les fonctions à ajouter à royaume/carte.py.
-
-Copiez tout ce qui suit à la fin de votre fichier royaume/carte.py,
-puis supprimez ce fichier. Les imports nécessaires y sont déjà.
-"""
-
 def dijkstra(carte, depart, arrivee=None):
     """Distances minimales depuis depart.
 Si arrivee est donnée, on s'arrête dès qu'elle sort du tas."""
