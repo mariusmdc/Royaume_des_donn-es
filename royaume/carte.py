@@ -167,7 +167,24 @@ def a_etoile(carte, depart, arrivee):
 
 def nb_explores_dijkstra(carte, depart, arrivee):
     """Nombre de villes sorties du tas par Dijkstra avec arrêt anticipé."""
-    raise NotImplementedError('J5 : à compléter')
+    if depart not in carte:
+        return 0
+    cout = {depart: 0}
+    tas = [(0, depart)]
+    nb_explores = 0
+    while tas:
+        cout_ville, ville = heapq.heappop(tas)
+        if cout_ville > cout[ville]:
+            continue
+        nb_explores += 1
+        if ville == arrivee:
+            break
+        for voisin, distance in carte.voisins(ville):
+            nouveau_cout = cout_ville + distance
+            if voisin not in cout or nouveau_cout < cout[voisin]:
+                cout[voisin] = nouveau_cout
+                heapq.heappush(tas, (nouveau_cout, voisin))
+    return nb_explores
 
 def itineraire(carte, depart, arrivee):
     """Itinéraire le moins cher : (cout, villes). Fonction du tournoi."""
