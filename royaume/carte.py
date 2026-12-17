@@ -53,11 +53,18 @@ villes.csv : ville,x,y,region avec en-tête."""
 
 def retirer_routes(carte, chemin_coupures):
     """Copie de la carte sans les routes de routes_coupees.csv (ville_a,ville_b)."""
-    carte = Carte()
+    routes_coupees = set()
     with open(chemin_coupures, encoding="utf-8", newline="") as f:
         for ville_a, ville_b in csv.reader(f):
-            carte
-    return carte
+            routes_coupees.add(frozenset({ville_a, ville_b}))
+    nouvelle_carte = Carte()
+    for ville in carte.villes():
+        nouvelle_carte.ajouter_ville(ville)
+    for ville in carte.villes():
+        for voisin, distance in carte.voisins(ville):
+            if ville < voisin and frozenset({voisin, ville}) not in routes_coupees:
+                nouvelle_carte.ajouter_route(ville, voisin, distance)
+    return nouvelle_carte
 
 def bfs_etapes(carte, depart):
     """Nombre minimal de routes depuis depart, pour chaque ville atteinte."""
