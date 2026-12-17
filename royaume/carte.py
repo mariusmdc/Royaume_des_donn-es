@@ -139,7 +139,7 @@ def vol_oiseau(carte, a, b):
     x2, y2 = carte.coordonnees(b)
     return math.hypot(x1 - x2, y1 - y2)
 
-def a_star(carte, depart, arrivee):
+def a_etoile(carte, depart, arrivee):
     """A* avec la distance à vol d'oiseau. Renvoie (cout, villes, nb_explores)."""
     if depart not in carte or arrivee not in carte:
         return (math.inf, [], 0)
