@@ -73,15 +73,30 @@ def bfs_etapes(carte, depart):
 
 def atteignables(carte, depart, k):
     """Villes à k étapes ou moins : dict ville -> étapes."""
-    raise NotImplementedError('J4 : à compléter')
+    etapes = bfs_etapes(carte, depart)  
+    return {ville: nb for ville, nb in etapes.items() if nb <= k}  
 
 def itineraire_etapes(carte, depart, arrivee):
     """Itinéraire avec le moins de routes (BFS + parent). [] si inaccessible."""
-    raise NotImplementedError('J4 : à compléter')
+    parent = {depart: None}
+    file = deque([depart])
+    while file:
+        ville = file.popleft()
+        for voisin, _ in carte.voisins(ville):
+            if voisin not in parent:
+                parent[voisin] = ville
+                file.append(voisin)
+    return chemin(parent, arrivee)
 
 def composantes(carte):
     """Liste des îlots (ensembles de villes), du plus grand au plus petit."""
-    raise NotImplementedError('J4 : à compléter')
+    vus, comps = set(), []
+    for ville in carte.villes():
+        if ville not in vus:
+            comp = set(bfs_etapes(carte, ville))
+            vus |= comp
+            comps.append(comp)
+    return sorted(comps, key=len, reverse=True)
 
 def chemin(parent, arrivee):
     """Remonte le dict parent depuis arrivee. [] si arrivee n'a pas été atteinte."""
