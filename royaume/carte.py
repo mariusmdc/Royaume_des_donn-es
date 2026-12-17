@@ -121,14 +121,29 @@ Copiez tout ce qui suit à la fin de votre fichier royaume/carte.py,
 puis supprimez ce fichier. Les imports nécessaires y sont déjà.
 """
 
-
 def dijkstra(carte, depart, arrivee=None):
     """Distances minimales depuis depart.
 Si arrivee est donnée, on s'arrête dès qu'elle sort du tas."""
-    raise NotImplementedError('J5 : à compléter')
+    dist = {depart: 0}
+    parent = {depart: None}
+    tas = [(0, depart)]
+    while tas:
+        d, u = heapq.heappop(tas)
+        if d > dist[u]:
+            continue
+        for v, poids in carte[u]:
+            nd = d + poids
+            if nd < dist.get(v, float("inf")):
+                dist[v] = nd
+                parent[v] = u
+                heapq.heappush(tas, (nd, v))
+    return dist, parent
+
 
 def vol_oiseau(carte, a, b):
-    raise NotImplementedError('J5 : à compléter')
+    x1, y1 = carte.coordonnees(a)
+    x2, y2 = carte.coordonnees(b)
+    return math.hypot(x1 - x2, y1 - y2)
 
 def a_star(carte, depart, arrivee):
     """A* avec la distance à vol d'oiseau. Renvoie (cout, villes, nb_explores)."""
