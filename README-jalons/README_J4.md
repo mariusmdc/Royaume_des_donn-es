@@ -43,17 +43,17 @@ V = nombre de villes, E = nombre de routes.
 
 ### Mémoire : liste d'adjacence ou matrice d'adjacence
 
-Mesures faites avec `tracemalloc`, médiane de 5 essais (Python 3.14), sur la carte de 300 villes et 373 routes.
+Mesures faites par `j4.py` avec `mesurer` (pic mémoire de `tracemalloc`, Python 3.14), sur la carte de 300 villes et 373 routes. Le résultat est identique d'un lancement à l'autre.
 
 | Représentation | Nombre de cases | Mémoire mesurée |
 | --- | --- | --- |
-| Liste d'adjacence | V + 2E = 300 + 746 | 0,23 Mo |
+| Liste d'adjacence | V + 2E = 300 + 746 | 0,29 Mo |
 | Matrice d'adjacence | V × V = 90 000 | 0,74 Mo |
 
 La liste ne stocke que les routes qui existent : sa taille est en O(V + E). La matrice réserve une case pour **chaque couple de villes**, même quand il n'y a pas de route entre elles : sa taille est en O(V²). Ici, sur 90 000 cases, seules 746 contiennent une route ; tout le reste est rempli de zéros.
 
 **Estimation pour 100 000 villes** (environ 333 fois plus de villes, avec à peu près le même nombre de routes par ville) :
 - **matrice** : 100 000 × 100 000 = 10 milliards de cases. En Python, chaque case d'une liste occupe au moins 8 octets, soit **environ 80 Go**. C'est impossible à tenir en mémoire sur un ordinateur normal ;
-- **liste d'adjacence** : elle grandit proportionnellement à V + E, soit environ 0,23 Mo × 333 ≈ **80 Mo**. C'est tout à fait raisonnable.
+- **liste d'adjacence** : elle grandit proportionnellement à V + E, soit environ 0,29 Mo × 333 ≈ **96 Mo**. C'est tout à fait raisonnable.
 
 C'est pour cela que la carte est stockée en liste d'adjacence : le tournoi se jouera sur une carte beaucoup plus grande.
