@@ -45,21 +45,30 @@ def charger_carte(chemin_carte, chemin_villes=None):
 villes.csv : ville,x,y,region avec en-tête."""
     carte = Carte()
     with open(chemin_carte, encoding='utf-8') as f:
-        for ligne in csv.reader(f):
-            carte.ajouter_route(ligne[0], ligne[1], float(ligne[2]))
-    if chemin_villes:
-        with open(chemin_villes, encoding='utf-8') as f:
-            for row in csv.DictReader(f):
-                carte.ajouter_ville(row['ville'], x=row.get('x'), y=row.get('y'), region=row.get('region'))
+        for ville_a, ville_b, distance in csv.reader(f):
+            distance = float(distance)
+            carte.ajouter_route(ville_a, ville_b, distance)
+            
     return carte
 
 def retirer_routes(carte, chemin_coupures):
     """Copie de la carte sans les routes de routes_coupees.csv (ville_a,ville_b)."""
-    raise NotImplementedError('J4 : à compléter')
+    carte = Carte()
+    with open(chemin_coupures, encoding="utf-8", newline="") as f:
+        for ville_a, ville_b in csv.reader(f):
+            carte
+    return carte
 
 def bfs_etapes(carte, depart):
     """Nombre minimal de routes depuis depart, pour chaque ville atteinte."""
-    raise NotImplementedError('J4 : à compléter')
+    dist = {depart: 0}
+    file = deque([depart])
+    while file:
+        u = file.popleft()
+        for v in carte[u]:
+            if v not in dist:
+                dist[v] = dist[u] + 1
+                file.append(v)
 
 def atteignables(carte, depart, k):
     """Villes à k étapes ou moins : dict ville -> étapes."""
