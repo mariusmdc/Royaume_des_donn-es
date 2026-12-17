@@ -53,18 +53,11 @@ villes.csv : ville,x,y,region avec en-tête."""
 
 def retirer_routes(carte, chemin_coupures):
     """Copie de la carte sans les routes de routes_coupees.csv (ville_a,ville_b)."""
-    routes_coupees = set()
+    carte = Carte()
     with open(chemin_coupures, encoding="utf-8", newline="") as f:
         for ville_a, ville_b in csv.reader(f):
-            routes_coupees.add(frozenset({ville_a, ville_b}))
-    nouvelle_carte = Carte()
-    for ville in carte.villes():
-        nouvelle_carte.ajouter_ville(ville)
-    for ville in carte.villes():
-        for voisin, distance in carte.voisins(ville):
-            if ville < voisin and frozenset({voisin, ville}) not in routes_coupees:
-                nouvelle_carte.ajouter_route(ville, voisin, distance)
-    return nouvelle_carte
+            carte
+    return carte
 
 def bfs_etapes(carte, depart):
     """Nombre minimal de routes depuis depart, pour chaque ville atteinte."""
@@ -76,7 +69,7 @@ def bfs_etapes(carte, depart):
             if v not in dist:
                 dist[v] = dist[u] + 1
                 file.append(v)
-    return dist
+    return dist 
 
 def atteignables(carte, depart, k):
     """Villes à k étapes ou moins : dict ville -> étapes."""
@@ -92,4 +85,10 @@ def composantes(carte):
 
 def chemin(parent, arrivee):
     """Remonte le dict parent depuis arrivee. [] si arrivee n'a pas été atteinte."""
-    raise NotImplementedError('J4 : à compléter')
+    if arrivee not in parent:
+        return []
+    chemin = [arrivee]
+    while arrivee in parent:
+        arrivee = parent[arrivee]
+        chemin.append(arrivee)
+    return chemin[::-1]
