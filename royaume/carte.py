@@ -97,7 +97,13 @@ def itineraire_etapes(carte, depart, arrivee):
 
 def composantes(carte):
     """Liste des îlots (ensembles de villes), du plus grand au plus petit."""
-    raise NotImplementedError('J4 : à compléter')
+    vus, comps = set(), []
+    for ville in carte.villes():
+        if ville not in vus:
+            comp = set(bfs_etapes(carte, ville))
+            vus |= comp
+            comps.append(comp)
+    return sorted(comps, key=len, reverse=True)
 
 def chemin(parent, arrivee):
     """Remonte le dict parent depuis arrivee. [] si arrivee n'a pas été atteinte."""
