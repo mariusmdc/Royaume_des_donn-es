@@ -24,4 +24,13 @@ Lève CycleErreur si c'est impossible (il reste des quêtes jamais libérées)."
 
 def tournee(carte, quetes, ordre, depart='Port-Ciel'):
     """Visite les villes des quêtes dans l'ordre. Renvoie (cout_total, villes)."""
-    raise NotImplementedError('J5 : à compléter')
+    cout_total = 0
+    villes = [depart]
+    position = depart
+    for identifiant in ordre:
+        destination = quetes[identifiant]["ville"]
+        cout, trajet = itineraire(carte, position, destination)
+        cout_total += cout
+        villes.extend(trajet[1:])
+        position = destination
+    return cout_total, villes
