@@ -200,4 +200,14 @@ def itineraire(carte, depart, arrivee):
 def cout_dangereux(carte, danger_region):
     """Bonus J5 : nouvelle carte où chaque route coûte distance + danger moyen
 de la région d'arrivée (moyenne des deux extrémités)."""
-    raise NotImplementedError('J5 : à compléter')
+    nouvelle_carte = Carte()
+    for ville in carte.villes():
+        x, y = carte.coordonnees(ville)
+        nouvelle_carte.ajouter_ville(ville, x, y, carte.region(ville))
+    for ville in carte.villes():
+        for voisin, distance in carte.voisins(ville):
+            if ville < voisin:
+                danger_a = danger_region.get(carte.region(ville), 0)
+                danger_b = danger_region.get(carte.region(voisin), 0)
+                nouvelle_carte.ajouter_route(ville, voisin, distance + (danger_a + danger_b) / 2)
+    return nouvelle_carte
