@@ -13,10 +13,16 @@ class Carte:
     def __init__(self):
         self._adj = {}  
         self._nb_routes = 0
+        self._coord = {}
+        self._region = {}
 
     def ajouter_ville(self, ville, x=None, y=None, region=None):
         if ville not in self._adj:
             self._adj[ville] = []
+        if x is not None and y is not None:
+            self._coord[ville] = (float(x), float(y))
+        if region is not None:
+            self._region[ville] = region
 
     def ajouter_route(self, a, b, distance):
         self.ajouter_ville(a)
@@ -40,10 +46,19 @@ class Carte:
     def __contains__(self, ville):
         return ville in self._adj
 
+    def coordonnees(self, ville):
+        return self._coord[ville]
+
 def charger_carte(chemin_carte, chemin_villes=None):
     """carte.csv : ville_a,ville_b,distance sans en-tête.
 villes.csv : ville,x,y,region avec en-tête."""
     carte = Carte()
+
+    if chemin_villes is not None:
+        with open(chemin_villes, encoding="utf-8", newline="") as cv:
+            for ligne in csv.DictReader(cv):
+                carte.ajouter_ville(ligne["ville"], ligne["x"], ligne["y"], ligne["region"])
+
     with open(chemin_carte, encoding='utf-8') as f:
         for ville_a, ville_b, distance in csv.reader(f):
             distance = float(distance)
