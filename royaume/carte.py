@@ -49,6 +49,9 @@ class Carte:
     def coordonnees(self, ville):
         return self._coord[ville]
 
+    def region(self, ville):
+        return self._region.get(ville)
+
 def charger_carte(chemin_carte, chemin_villes=None):
     """carte.csv : ville_a,ville_b,distance sans en-tête.
 villes.csv : ville,x,y,region avec en-tête."""
