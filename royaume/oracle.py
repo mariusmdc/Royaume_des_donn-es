@@ -21,7 +21,12 @@ Renvoie (a, b)."""
 def normaliser(x, mu=None, sigma=None):
     """Centre et réduit : (x - mu) / sigma. Sans mu ni sigma, ils sont calculés sur x
 (np.mean, np.std). Renvoie (x_normalise, mu, sigma)."""
-    raise NotImplementedError('J6 : à compléter')
+    if mu is None:
+        mu = np.mean(x)
+    if sigma is None:
+        sigma = np.std(x)
+    x_normalise = (x - mu) / sigma
+    return x_normalise, mu, sigma
 
 def descente_gradient(x, y, eta=0.1, iters=1000):
     """Fournie : descente de gradient (avec NumPy) sur une variable x normalisée.
