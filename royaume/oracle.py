@@ -11,12 +11,15 @@ COLONNES_ORACLE = ('niveau', 'pv', 'attaque', 'defense', 'vitesse')
 
 def colonne(creatures, nom):
     """Valeurs d'un attribut des créatures, en tableau NumPy de float."""
-    raise NotImplementedError('J6 : à compléter')
+    return np.array([getattr(c, nom) for c in creatures], dtype=float)
 
 def regression_simple(x, y):
     """Droite des moindres carrés y ≈ a × x + b, calculée par np.polyfit(x, y, 1).
 Renvoie (a, b)."""
-    raise NotImplementedError('J6 : à compléter')
+    if np.var(x) == 0:
+        raise ValueError("toutes les valeurs de x sont égales : aucune droite n'est meilleure qu'une autre")
+    a, b = np.polyfit(x, y, 1)
+    return float(a), float(b)
 
 def normaliser(x, mu=None, sigma=None):
     """Centre et réduit : (x - mu) / sigma. Sans mu ni sigma, ils sont calculés sur x
