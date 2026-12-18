@@ -188,7 +188,14 @@ def nb_explores_dijkstra(carte, depart, arrivee):
 
 def itineraire(carte, depart, arrivee):
     """Itinéraire le moins cher : (cout, villes). Fonction du tournoi."""
-    raise NotImplementedError('J5 : à compléter')
+    if depart not in carte or arrivee not in carte:
+        return math.inf, []
+    if depart == arrivee:
+        return 0, [depart]
+    dist, parent = dijkstra(carte, depart, arrivee)
+    if arrivee not in dist:
+        return math.inf, []
+    return dist[arrivee], chemin(parent, arrivee)
 
 def cout_dangereux(carte, danger_region):
     """Bonus J5 : nouvelle carte où chaque route coûte distance + danger moyen
