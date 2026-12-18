@@ -51,7 +51,8 @@ def r2(y, pred):
 def separer(n, ratio=0.8, seed=0):
     """Indices train / test, mélangés par train_test_split, reproductibles grâce à seed.
 Renvoie (train, test), deux tableaux d'indices."""
-    raise NotImplementedError('J6 : à compléter')
+    train, test = train_test_split(np.arange(n), train_size=ratio, random_state=seed)
+    return train, test
 
 def rmse_par_groupe(y, pred, groupes):
     """RMSE pour chaque valeur de groupes (par exemple la région), avec un masque par groupe.
