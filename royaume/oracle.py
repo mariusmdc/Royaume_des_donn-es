@@ -42,11 +42,11 @@ Renvoie (a, b, pertes), où pertes est la liste de la MSE à chaque tour."""
 
 def rmse(y, pred):
     """Erreur typique, dans l'unité de y : root_mean_squared_error de scikit-learn."""
-    raise NotImplementedError('J6 : à compléter')
+    return root_mean_squared_error(y, pred)
 
 def r2(y, pred):
     """R² : 1 parfait, 0 pas mieux que prédire la moyenne (r2_score de scikit-learn)."""
-    raise NotImplementedError('J6 : à compléter')
+    return r2_score(y, pred)
 
 def separer(n, ratio=0.8, seed=0):
     """Indices train / test, mélangés par train_test_split, reproductibles grâce à seed.
